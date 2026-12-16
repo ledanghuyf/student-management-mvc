@@ -1,24 +1,29 @@
 <?php require_once __DIR__ . '/../layouts/header.php'; ?>
-<div class="col-md-8 offset-md-2">
-    <div class="card shadow">
-        <div class="card-header bg-success text-white">
-            <h4 class="mb-0">THÊM MỚI NGÀNH ĐÀO TẠO</h4>
+<div class="col-12">
+    <div class="app-card form-card">
+        <div class="card-header d-flex align-items-center gap-2">
+            <i class="bi bi-journal-plus text-primary fs-5"></i>
+            <span>Thêm mới Ngành đào tạo</span>
         </div>
         <div class="card-body">
             <?php if (!empty($error)): ?>
-                <div class="alert alert-danger"><?= htmlspecialchars($error) ?></div>
+                <div class="alert alert-danger py-2 small"><?= htmlspecialchars($error) ?></div>
             <?php endif; ?>
             <form method="POST" action="index.php?action=major-create">
                 <div class="mb-3">
                     <label class="form-label">Mã ngành (Tối đa 5 ký tự)</label>
-                    <input type="text" name="major_code" class="form-control" placeholder="Ví dụ: KTPM" maxlength="5" value="<?= htmlspecialchars($major_code ?? '') ?>" required>
+                    <input type="text" name="major_code" class="form-control" placeholder="Ví dụ: KTPM" minlength="2" maxlength="5" pattern="[A-Za-z0-9]{2,5}" title="Từ 2-5 ký tự chữ và số" value="<?= htmlspecialchars($major_code ?? '') ?>" required>
                 </div>
-                <div class="mb-3">
+                <div class="mb-4">
                     <label class="form-label">Tên ngành đào tạo</label>
-                    <input type="text" name="major_name" class="form-control" placeholder="Ví dụ: Kỹ thuật Phần mềm" maxlength="100" value="<?= htmlspecialchars($major_name ?? '') ?>" required>
+                    <input type="text" name="major_name" class="form-control" placeholder="Ví dụ: Kỹ thuật Phần mềm" minlength="2" maxlength="100" value="<?= htmlspecialchars($major_name ?? '') ?>" required>
                 </div>
-                <button type="submit" class="btn btn-success">Lưu ngành đào tạo</button>
-                <a href="index.php?action=majors" class="btn btn-secondary">Hủy bỏ</a>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-lg me-1"></i>Lưu ngành đào tạo
+                    </button>
+                    <a href="index.php?action=majors" class="btn btn-light border">Hủy bỏ</a>
+                </div>
             </form>
         </div>
     </div>

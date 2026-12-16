@@ -35,8 +35,10 @@ class UserController {
             $password = trim($_POST['password'] ?? '');
             $role     = ($_POST['role'] ?? 'user') === 'admin' ? 'admin' : 'user';
 
-            if ($username === '' || $password === '') {
-                $error = "Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu!";
+            if (!preg_match('/^[a-zA-Z0-9_]{3,50}$/', $username)) {
+                $error = "Tên đăng nhập từ 3-50 ký tự, chỉ gồm chữ, số và dấu '_'!";
+            } elseif (strlen($password) < 6) {
+                $error = "Mật khẩu phải có ít nhất 6 ký tự!";
             } elseif ($this->userModel->findByUsername($username)) {
                 $error = "Tên đăng nhập này đã tồn tại!";
             } else {
@@ -64,7 +66,9 @@ class UserController {
             $role     = ($_POST['role'] ?? 'user') === 'admin' ? 'admin' : 'user';
             $password = trim($_POST['password'] ?? '');
 
-            if ($this->userModel->update($id, $role, $password)) {
+            if ($password !== '' && strlen($password) < 6) {
+                $error = "Mật khẩu mới phải có ít nhất 6 ký tự!";
+            } elseif ($this->userModel->update($id, $role, $password)) {
                 if ($_SESSION['user']['username'] === $id) {
                     $_SESSION['user']['role'] = $role;
                 }

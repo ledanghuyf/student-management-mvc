@@ -1,7 +1,297 @@
-body {
-    background-color: #f8f9fa;
-    padding-bottom: 70px;
+/* Classic Academic & Clean Admin Theme with Left Sidebar */
+:root {
+    --sidebar-bg: #0f2342;
+    --sidebar-hover: rgba(255, 255, 255, 0.1);
+    --sidebar-active: rgba(255, 255, 255, 0.18);
+    --brand-navy: #0f2342;
+    --brand-blue: #0d6efd;
+    --brand-blue-hover: #0b5ed7;
+    --brand-blue-soft: #e7f1ff;
+    --bg-page: #f4f6f9;
+    --bg-surface: #ffffff;
+    --bg-subtle: #f8f9fa;
+    --border-color: #dee2e6;
+    --text-main: #212529;
+    --text-muted: #6c757d;
 }
-.table th {
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+/* App Shell */
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Left Sidebar */
+.app-sidebar {
+    width: 245px;
+    flex-shrink: 0;
+    --bs-offcanvas-bg: var(--sidebar-bg);
+    --bs-offcanvas-color: #ffffff;
+    background-color: var(--sidebar-bg) !important;
+    color: #ffffff !important;
+    display: flex;
+    flex-direction: column;
+}
+
+@media (min-width: 992px) {
+    .app-sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+    }
+}
+
+.sidebar-brand {
+    height: 58px;
+    padding: 0 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sidebar-brand:hover {
+    color: #fff;
+}
+
+.sidebar-nav {
+    padding: 1rem 0.75rem;
+    flex-grow: 1;
+}
+
+.sidebar-section-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.5);
+    padding: 0 0.75rem 0.5rem;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.62rem 0.85rem;
+    margin-bottom: 0.25rem;
+    border-radius: 6px;
+    color: rgba(255, 255, 255, 0.82);
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-link:hover {
+    background-color: var(--sidebar-hover);
+    color: #fff;
+}
+
+.sidebar-link.active {
+    background-color: var(--sidebar-active);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 #60a5fa;
+}
+
+/* Main Area & Slim Topbar */
+.app-main {
+    flex-grow: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-topbar {
+    height: 58px;
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.app-container {
+    max-width: 1200px;
+}
+
+/* Cards */
+.app-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+.app-card .card-header {
+    background-color: var(--bg-subtle);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.85rem 1.25rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.app-card .card-body {
+    padding: 1.5rem;
+}
+
+.form-card {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Page Heading */
+.page-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--brand-navy);
+    margin-bottom: 0;
+}
+
+/* Filter Sidebar inside Students */
+.sidebar-card .list-group-item {
+    border-color: var(--border-color);
+    padding: 0.65rem 1rem;
+    font-size: 0.9rem;
+    color: #343a40;
+}
+
+.sidebar-card .list-group-item:hover {
+    background-color: var(--bg-subtle);
+}
+
+.sidebar-card .list-group-item.active-filter {
+    background-color: var(--brand-blue-soft);
+    color: var(--brand-blue);
+    font-weight: 600;
+    border-left: 3px solid var(--brand-blue);
+}
+
+/* Tables */
+.app-table {
+    margin-bottom: 0;
+}
+
+.app-table thead th {
+    background-color: var(--bg-subtle);
+    color: #495057;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.75rem 1rem;
     vertical-align: middle;
+    white-space: nowrap;
+}
+
+.app-table tbody td {
+    padding: 0.75rem 1rem;
+    vertical-align: middle;
+    border-color: #edf0f2;
+}
+
+.app-table tbody tr:hover {
+    background-color: #f8f9fb;
+}
+
+/* Clean Badges */
+.badge-soft-primary {
+    background-color: var(--brand-blue-soft);
+    color: #0a58ca;
+    font-weight: 500;
+    padding: 0.35em 0.65em;
+}
+
+.badge-soft-slate {
+    background-color: #e9ecef;
+    color: #495057;
+    font-weight: 500;
+    padding: 0.35em 0.65em;
+}
+
+.badge-soft-danger {
+    background-color: #f8d7da;
+    color: #842029;
+    font-weight: 500;
+    padding: 0.35em 0.65em;
+}
+
+/* Buttons & Forms */
+.btn {
+    border-radius: 6px;
+    font-weight: 500;
+    padding: 0.42rem 0.85rem;
+}
+
+.btn-sm {
+    padding: 0.25rem 0.55rem;
+    font-size: 0.8125rem;
+}
+
+.btn-primary {
+    background-color: var(--brand-blue);
+    border-color: var(--brand-blue);
+}
+
+.btn-primary:hover {
+    background-color: var(--brand-blue-hover);
+    border-color: var(--brand-blue-hover);
+}
+
+.form-control,
+.form-select {
+    border-radius: 6px;
+    border-color: #ced4da;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.9375rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.form-label {
+    font-weight: 600;
+    color: #343a40;
+    font-size: 0.875rem;
+    margin-bottom: 0.35rem;
+}
+
+/* Login Page */
+.login-body {
+    min-height: 100vh;
+    background-color: var(--bg-page);
+}
+
+.login-card {
+    max-width: 400px;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    border-top: 4px solid var(--brand-navy);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* Footer */
+.app-footer {
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-muted);
+    font-size: 0.85rem;
 }

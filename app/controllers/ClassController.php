@@ -26,6 +26,24 @@ class ClassController {
         }
     }
 
+    private function validateClass($class_code, $class_name, $major_code, $isEdit = false) {
+        if (!$isEdit) {
+            if (!preg_match('/^[A-Z0-9_-]{2,15}$/', $class_code)) {
+                return "Mã lớp từ 2-15 ký tự, chỉ gồm chữ in hoa, số, '-' hoặc '_'!";
+            }
+            if ($this->classModel->findById($class_code)) {
+                return "Mã lớp này đã tồn tại!";
+            }
+        }
+        if ($class_name === '' || mb_strlen($class_name) < 2 || mb_strlen($class_name) > 100) {
+            return "Tên lớp phải từ 2 đến 100 ký tự!";
+        }
+        if ($major_code === '' || !$this->majorModel->findById($major_code)) {
+            return "Vui lòng chọn ngành đào tạo hợp lệ!";
+        }
+        return '';
+    }
+
     public function index() {
         $classes = $this->classModel->all();
         require_once __DIR__ . '/../views/classes/index.php';
@@ -43,11 +61,8 @@ class ClassController {
             $class_name = trim($_POST['class_name'] ?? '');
             $major_code = trim($_POST['major_code'] ?? '');
 
-            if ($class_code === '' || $class_name === '' || $major_code === '') {
-                $error = "Vui lòng nhập đầy đủ thông tin lớp học!";
-            } elseif ($this->classModel->findById($class_code)) {
-                $error = "Mã lớp này đã tồn tại!";
-            } else {
+            $error = $this->validateClass($class_code, $class_name, $major_code, false);
+            if ($error === '') {
                 if ($this->classModel->create($class_code, $class_name, $major_code)) {
                     header("Location: index.php?action=classes");
                     exit();
@@ -74,13 +89,14 @@ class ClassController {
             $class_name = trim($_POST['class_name'] ?? '');
             $major_code = trim($_POST['major_code'] ?? '');
 
-            if ($class_name === '' || $major_code === '') {
-                $error = "Vui lòng nhập đầy đủ thông tin lớp học!";
-            } elseif ($this->classModel->update($id, $class_name, $major_code)) {
-                header("Location: index.php?action=classes");
-                exit();
-            } else {
-                $error = "Cập nhật lớp học thất bại!";
+            $error = $this->validateClass($id, $class_name, $major_code, true);
+            if ($error === '') {
+                if ($this->classModel->update($id, $class_name, $major_code)) {
+                    header("Location: index.php?action=classes");
+                    exit();
+                } else {
+                    $error = "Cập nhật lớp học thất bại!";
+                }
             }
             $class['class_name'] = $class_name;
             $class['major_code'] = $major_code;

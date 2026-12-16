@@ -23,6 +23,21 @@ class MajorController {
         }
     }
 
+    private function validateMajor($major_code, $major_name, $isEdit = false) {
+        if (!$isEdit) {
+            if (!preg_match('/^[A-Z0-9]{2,5}$/', $major_code)) {
+                return "Mã ngành từ 2-5 ký tự, chỉ gồm chữ in hoa và số!";
+            }
+            if ($this->majorModel->findById($major_code)) {
+                return "Mã ngành này đã tồn tại!";
+            }
+        }
+        if ($major_name === '' || mb_strlen($major_name) < 2 || mb_strlen($major_name) > 100) {
+            return "Tên ngành đào tạo phải từ 2 đến 100 ký tự!";
+        }
+        return '';
+    }
+
     public function index() {
         $majors = $this->majorModel->all();
         require_once __DIR__ . '/../views/majors/index.php';
@@ -38,13 +53,8 @@ class MajorController {
             $major_code = strtoupper(trim($_POST['major_code'] ?? ''));
             $major_name = trim($_POST['major_name'] ?? '');
 
-            if ($major_code === '' || $major_name === '') {
-                $error = "Vui lòng nhập đầy đủ mã ngành và tên ngành!";
-            } elseif (strlen($major_code) > 5) {
-                $error = "Mã ngành tối đa 5 ký tự!";
-            } elseif ($this->majorModel->findById($major_code)) {
-                $error = "Mã ngành này đã tồn tại!";
-            } else {
+            $error = $this->validateMajor($major_code, $major_name, false);
+            if ($error === '') {
                 if ($this->majorModel->create($major_code, $major_name)) {
                     header("Location: index.php?action=majors");
                     exit();
@@ -69,13 +79,14 @@ class MajorController {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $major_name = trim($_POST['major_name'] ?? '');
 
-            if ($major_name === '') {
-                $error = "Vui lòng nhập tên ngành đào tạo!";
-            } elseif ($this->majorModel->update($id, $major_name)) {
-                header("Location: index.php?action=majors");
-                exit();
-            } else {
-                $error = "Cập nhật ngành đào tạo thất bại!";
+            $error = $this->validateMajor($id, $major_name, true);
+            if ($error === '') {
+                if ($this->majorModel->update($id, $major_name)) {
+                    header("Location: index.php?action=majors");
+                    exit();
+                } else {
+                    $error = "Cập nhật ngành đào tạo thất bại!";
+                }
             }
             $major['major_name'] = $major_name;
         }
