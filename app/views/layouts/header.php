@@ -11,12 +11,34 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
     <div class="container">
         <a class="navbar-brand fw-bold" href="index.php?action=students">QLSV MVC</a>
-        <div class="d-flex align-items-center text-white">
-            <?php if (isset($_SESSION['user'])): ?>
-                <span class="me-3">Xin chào, <strong><?= htmlspecialchars($_SESSION['user']['username']) ?></strong> (<?= htmlspecialchars($_SESSION['user']['role']) ?>)</span>
-                <a href="index.php?action=logout" class="btn btn-danger btn-sm">Đăng xuất</a>
-            <?php endif; ?>
-        </div>
+        <?php if (isset($_SESSION['user'])): ?>
+            <?php $currentAction = $_GET['action'] ?? 'students'; ?>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link <?= str_starts_with($currentAction, 'student') ? 'active fw-bold' : '' ?>" href="index.php?action=students">Sinh viên</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= str_starts_with($currentAction, 'class') ? 'active fw-bold' : '' ?>" href="index.php?action=classes">Lớp học</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link <?= str_starts_with($currentAction, 'major') ? 'active fw-bold' : '' ?>" href="index.php?action=majors">Ngành đào tạo</a>
+                    </li>
+                    <?php if ($_SESSION['user']['role'] === 'admin'): ?>
+                        <li class="nav-item">
+                            <a class="nav-link <?= str_starts_with($currentAction, 'user') ? 'active fw-bold' : '' ?>" href="index.php?action=users">Người dùng</a>
+                        </li>
+                    <?php endif; ?>
+                </ul>
+                <div class="d-flex align-items-center text-white">
+                    <span class="me-3">Xin chào, <strong><?= htmlspecialchars($_SESSION['user']['username']) ?></strong> (<?= htmlspecialchars($_SESSION['user']['role']) ?>)</span>
+                    <a href="index.php?action=logout" class="btn btn-danger btn-sm">Đăng xuất</a>
+                </div>
+            </div>
+        <?php endif; ?>
     </div>
 </nav>
 <div class="container mb-5">
